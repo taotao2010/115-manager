@@ -1,0 +1,10 @@
+node_modules/
+data/
+logs/
+*.log
+.DS_Store
+/config.json
+/config.json.tmp-*
+/tokens.json
+tokens.json.tmp-*
+tokens.json.lock/

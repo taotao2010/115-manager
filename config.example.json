@@ -1,0 +1,57 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 2001,
+    "siteTitle": "115 Manager",
+    "publicUrl": "",
+    "trustProxy": false
+  },
+  "auth": {
+    "enabled": true,
+    "password": ""
+  },
+  "115": {
+    "tokenMode": "webdav",
+    "accessToken": "",
+    "refreshToken": "",
+    "tokensWebdav": {
+      "url": "https://webdav.example.com/tokens.json",
+      "username": "",
+      "password": "",
+      "lockMode": "auto"
+    },
+    "rootId": "0",
+    "pageSize": 200,
+    "requestIntervalMs": 1000,
+    "orderBy": "file_name",
+    "orderDirection": "asc"
+  },
+  "webdav": {
+    "enabled": false,
+    "path": "/dav",
+    "username": "115",
+    "password": "",
+    "readOnly": true
+  },
+  "tokenWebdav": {
+    "enabled": false,
+    "path": "/tokens",
+    "username": "tokens",
+    "password": ""
+  },
+  "upload": {
+    "tempDir": "./data/uploads"
+  },
+  "downloads": {
+    "enabled": true,
+    "directory": "./data/downloads",
+    "aria2Path": "aria2c",
+    "rpcPort": 6801,
+    "rpcSecret": "115-manager-local",
+    "maxConcurrent": 3,
+    "connectionsPerServer": 8,
+    "maxRetries": 5,
+    "retryDelayMs": 5000,
+    "removeAfterUpload": true
+  }
+}

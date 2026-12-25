@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>115 文件管理</title>
+  <link rel="stylesheet" href="/app.css?v=2">
+</head>
+<body>
+  <section id="loginView" class="login-view" hidden>
+    <div class="login-panel">
+      <div class="login-brand"><span class="logo">115</span><div><strong id="loginTitle">文件管理</strong><small>115 Open</small></div></div>
+      <div class="login-copy"><h1>登录</h1><p>输入访问密码以继续</p></div>
+      <label class="password-field" for="loginPassword"><span>密码</span><input id="loginPassword" type="password" autocomplete="current-password" autofocus></label>
+      <div id="loginError" class="login-error" aria-live="polite"></div>
+      <button id="loginButton" class="primary login-button">登录</button>
+    </div>
+  </section>
+  <div id="appView" hidden>
+    <header>
+      <div class="brand"><span class="logo">115</span><div><strong id="title">文件管理</strong><small>115 Open</small></div></div>
+      <div class="actions">
+        <button id="downloads">离线下载</button><button id="mkdir">新建文件夹</button>
+        <div class="action-overflow toolbar-overflow">
+          <button class="action-more" type="button" aria-expanded="false" aria-controls="toolbarActions" aria-label="更多工具栏操作">更多</button>
+          <div class="action-options toolbar-options" id="toolbarActions">
+            <input id="search" type="search" placeholder="筛选当前目录" aria-label="筛选当前目录">
+            <button id="refresh">刷新</button>
+            <button id="uploadButton" class="primary" type="button">上传文件</button><input id="upload" type="file" hidden>
+            <button id="logout">退出</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <nav id="breadcrumbs"></nav>
+      <section id="dropzone">
+        <table><thead><tr><th>名称</th><th>大小</th><th>修改时间</th><th></th></tr></thead><tbody id="files"></tbody></table>
+        <div id="empty" hidden>这个文件夹是空的</div>
+      </section>
+    </main>
+    <dialog id="directLinkDialog" aria-labelledby="directLinkTitle" aria-describedby="directLinkHint">
+      <div class="dialog-head"><div><strong id="directLinkTitle">复制直链</strong></div><button id="closeDirectLink" type="button" aria-label="关闭">×</button></div>
+      <div class="direct-link-form">
+        <label for="directLinkUrl">永久直链 URL</label>
+        <textarea id="directLinkUrl" rows="4" readonly spellcheck="false" aria-describedby="directLinkHint"></textarea>
+        <p id="directLinkHint">可按 Ctrl+C / Cmd+C 或长按文本框复制，HTTP 环境也可手动复制。</p>
+        <button id="copyDirectLink" class="primary" type="button">复制</button>
+        <p id="directLinkStatus" role="status" hidden></p>
+      </div>
+    </dialog>
+    <dialog id="downloadDialog">
+      <div class="dialog-head"><div><strong>离线下载</strong><small id="downloadTarget"></small></div><button id="closeDownloads" title="关闭">×</button></div>
+      <div class="download-form">
+        <textarea id="downloadUrls" placeholder="输入 HTTP/HTTPS 下载链接，每行一个"></textarea>
+        <button id="addDownloads" class="primary">添加任务</button>
+      </div>
+      <div id="downloadTasks" class="task-list"></div>
+      <div id="downloadEmpty" class="task-empty">暂无下载任务</div>
+    </dialog>
+    <div id="loading" role="status" aria-live="polite" aria-label="正在连接 115">
+      <div class="loading-indicator"><span class="loading-spinner"></span><span>正在连接 115</span></div>
+    </div>
+    <div id="toast"></div>
+  </div>
+  <script type="module" src="/app.js?v=2"></script>
+</body>
+</html>

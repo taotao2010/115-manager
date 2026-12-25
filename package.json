@@ -1,0 +1,21 @@
+{
+  "name": "115-manager",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "115 文件管理、aria2 离线下载与固定直链，支持本地或远程 WebDAV 令牌存储。",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/config.js && node --check src/auth.js && node --check src/client.js && node --check src/token-store.js && node --check src/token-webdav.js && node --check src/webdav.js && node --check src/download-manager.js && node --check src/direct-link.js && node --check src/http.js && node --check public/app.js && node --test test/*.test.js"
+  },
+  "dependencies": {
+    "ali-oss": "^6.23.0",
+    "aria2": "^4.1.2",
+    "busboy": "^1.6.0",
+    "express": "^5.2.1"
+  },
+  "engines": { "node": ">=20" }
+}
