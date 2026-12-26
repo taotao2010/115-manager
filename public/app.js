@@ -233,7 +233,16 @@ $('#addDownloads').onclick = async () => {
   finally { button.disabled = false; }
 };
 $('#search').oninput = render;
-$('#mkdir').onclick = () => action(async () => { const name = prompt('文件夹名称'); if (name) await api('/api/mkdir', post({ path: currentPath, name })); });
+$('#mkdir').onclick = async () => {
+  const name = prompt('文件夹名称');
+  if (!name) return;
+  const parentPath = currentPath;
+  try {
+    await api('/api/mkdir', post({ path: parentPath, name }));
+    navigate(join(parentPath, name));
+    toast('操作成功');
+  } catch (error) { toast(error.message); }
+};
 $('#upload').onchange = event => uploadFiles(event.target.files);
 const zone = $('#dropzone');
 zone.ondragover = event => { event.preventDefault(); zone.classList.add('drag'); };
