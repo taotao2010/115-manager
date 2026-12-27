@@ -13,7 +13,7 @@ async function api(url, options = {}) {
     const response = await fetch(url, { ...fetchOptions, headers: { 'content-type': 'application/json', ...(fetchOptions.headers || {}) } });
     if (response.status === 401 && url !== '/api/login') showLogin();
     if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.error || `请求失败 (${response.status})`); }
-    return response.status === 204 ? null : response.json();
+    return response.status === 204 ? null : await response.json();
   } finally {
     if (loading) stopLoading();
   }
@@ -86,7 +86,7 @@ function bindRows() {
   document.querySelectorAll('[data-download]').forEach(el => el.onclick = () => location.href = `/api/download?path=${encodeURIComponent(join(currentPath, el.dataset.download))}`);
   document.querySelectorAll('[data-link]').forEach(el => el.onclick = async () => {
     try {
-      const data = await api(`/api/link?path=${encodeURIComponent(join(currentPath, el.dataset.link))}`, { loading: false });
+      const data = await api(`/api/link?path=${encodeURIComponent(join(currentPath, el.dataset.link))}`);
       const input = $('#directLinkUrl');
       input.value = data.url;
       $('#directLinkStatus').hidden = true;
@@ -208,6 +208,12 @@ window.visualViewport?.addEventListener('scroll', repositionActionMenus);
 $('#refresh').onclick = load;
 $('#copyDirectLink').onclick = copyDirectLink;
 $('#closeDirectLink').onclick = () => $('#directLinkDialog').close();
+$('#directLinkDialog').onclick = event => {
+  const dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+};
 $('#uploadButton').onclick = () => $('#upload').click();
 $('#loginButton').onclick = login;
 $('#loginPassword').onkeydown = event => { if (event.key === 'Enter') login(); };
