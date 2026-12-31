@@ -95,7 +95,11 @@ function bindRows() {
       input.focus(); input.select();
     } catch (error) { toast(error.message); }
   });
-  document.querySelectorAll('[data-rename]').forEach(el => el.onclick = async () => action(async () => { const name = prompt('新名称', el.dataset.rename); if (name) await api('/api/rename', post({ path: join(currentPath, el.dataset.rename), name })); }));
+  document.querySelectorAll('[data-rename]').forEach(el => el.onclick = async () => {
+    const name = prompt('新名称', el.dataset.rename);
+    if (!name) return;
+    return action(() => api('/api/rename', post({ path: join(currentPath, el.dataset.rename), name })));
+  });
   document.querySelectorAll('[data-delete]').forEach(el => el.onclick = async () => { if (confirm(`确定删除“${el.dataset.delete}”？文件将进入 115 回收站。`)) action(() => api('/api/delete', post({ path: join(currentPath, el.dataset.delete) }))); });
   document.querySelectorAll('[data-transfer]').forEach(el => el.onclick = () => transfer(el.dataset.transfer, 'move'));
   document.querySelectorAll('[data-copy]').forEach(el => el.onclick = () => transfer(el.dataset.copy, 'copy'));
@@ -208,12 +212,13 @@ window.visualViewport?.addEventListener('scroll', repositionActionMenus);
 $('#refresh').onclick = load;
 $('#copyDirectLink').onclick = copyDirectLink;
 $('#closeDirectLink').onclick = () => $('#directLinkDialog').close();
-$('#directLinkDialog').onclick = event => {
+function closeDialogOnBackdrop(event) {
   const dialog = event.currentTarget;
   if (event.target !== dialog) return;
   const bounds = dialog.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-};
+}
+$('#directLinkDialog').onclick = closeDialogOnBackdrop;
 $('#uploadButton').onclick = () => $('#upload').click();
 $('#loginButton').onclick = login;
 $('#loginPassword').onkeydown = event => { if (event.key === 'Enter') login(); };
@@ -226,6 +231,7 @@ $('#downloads').onclick = () => {
   downloadTimer = setInterval(loadDownloadTasks, 1000);
 };
 $('#closeDownloads').onclick = () => $('#downloadDialog').close();
+$('#downloadDialog').onclick = closeDialogOnBackdrop;
 $('#downloadDialog').onclose = () => clearInterval(downloadTimer);
 $('#addDownloads').onclick = async () => {
   const urls = $('#downloadUrls').value.split('\n').map(value => value.trim()).filter(Boolean);
